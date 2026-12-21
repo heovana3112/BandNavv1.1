@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    html, body, #map { height: 100%; width: 100%; margin: 0; padding: 0; background: #e5e7eb; }
+    .leaflet-control-attribution { font-size: 9px; }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const map = L.map('map').setView([10.8231, 106.6297], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  let routeLine = null;
+  let startMarker = null;
+  let endMarker = null;
+  function drawRoute(data) {
+    const points = data.coordinates.map(p => [p[1], p[0]]);
+    if (routeLine) map.removeLayer(routeLine);
+    if (startMarker) map.removeLayer(startMarker);
+    if (endMarker) map.removeLayer(endMarker);
+    routeLine = L.polyline(points, {color: '#2563eb', weight: 6, opacity: 0.9}).addTo(map);
+    startMarker = L.marker([data.start[1], data.start[0]]).addTo(map).bindPopup('Vị trí hiện tại');
+    endMarker = L.marker([data.end[1], data.end[0]]).addTo(map).bindPopup('Điểm đến');
+    map.fitBounds(routeLine.getBounds(), {padding: [24, 24]});
+  }
+</script>
+</body>
+</html>
